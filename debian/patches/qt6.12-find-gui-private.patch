@@ -1,0 +1,32 @@
+Description: Find Qt6GuiPrivate explicitly for Qt 6.12
+Qt 6.12 no longer exposes the Qt GUI private includes through the public
+Qt6::Widgets target. Link Qt6::GuiPrivate so filedialoghelper and the XDND
+workaround can include the required private headers.
+Forwarded: not-needed
+Author: lichenggang <lichenggang@uniontech.com>
+Last-Update: 2026-12-17
+---
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 3f96956..efd2c74 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -33,6 +33,7 @@ set(LXQTBT_MINIMUM_VERSION "2.1.0")
+ set(QT_MINIMUM_VERSION "6.6.0")
+ 
+ find_package(Qt6Widgets "${QT_MINIMUM_VERSION}" REQUIRED)
++find_package(Qt6GuiPrivate "${QT_MINIMUM_VERSION}" REQUIRED NO_MODULE)
+ find_package(Qt6LinguistTools "${QT_MINIMUM_VERSION}" REQUIRED)
+ 
+ find_package(lxqt2-build-tools "${LXQTBT_MINIMUM_VERSION}" REQUIRED)
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 377389a..67a72ad 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -133,6 +133,7 @@ install(EXPORT
+ 
+ target_link_libraries(${LIBFM_QT_LIBRARY_NAME}
+     Qt6::Widgets
++    Qt6::GuiPrivate
+     ${GLIB_LIBRARIES}
+     ${GLIB_GIO_LIBRARIES}
+     ${GLIB_GOBJECT_LIBRARIES}

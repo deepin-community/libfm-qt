@@ -1,6 +1,7 @@
 libfm-qt (2.1.0-1deepin1) unstable; urgency=medium
 
   * Refresh changelog.
+  * Find Qt6GuiPrivate explicitly for Qt 6.12.
 
  -- lichenggang <lichenggang@uniontech.com>  Thu, 17 Dec 2026 16:26:01 +0800
 
